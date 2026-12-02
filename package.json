@@ -44,15 +44,15 @@
     "@mapbox/node-pre-gyp": "2.0.3",
     "bindings": "^1.5.0",
     "chrome-remote-interface": "^0.34.0",
-    "nan": "^2.27.0",
+    "nan": "^2.30.0",
     "require-main-filename": "^2.0.0",
-    "ws": "^8.21.0"
+    "ws": "^8.23.1"
   },
   "overrides": {
     "@mapbox/node-pre-gyp": {
-      "tar": "7.5.22"
+      "tar": "7.5.24"
     },
-    "brace-expansion": "5.0.12",
-    "minimatch": "11.0.1"
+    "brace-expansion": "5.1.2",
+    "minimatch": "11.0.10"
   }
 }
