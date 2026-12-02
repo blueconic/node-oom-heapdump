@@ -4,8 +4,9 @@
   "description": "Create a V8 heap snapshot when an \"Out of Memory\" error occurs, or create a heap snapshot or CPU profile on request.",
   "main": "index.js",
   "scripts": {
-    "rebuild": "node-pre-gyp install --build-from-source",
-    "install": "node-pre-gyp install --fallback-to-build",
+    "install": "node-gyp-build",
+    "rebuild": "node-gyp rebuild",
+    "prebuild": "prebuildify --no-napi --strip --target 22.22.2 --target 24.15.0 --target 26.0.0",
     "test": "node --max_old_space_size=80 --inspect ./tests/oom_app.js",
     "dummy": "node -e \"process.exit(0)\""
   },
@@ -13,14 +14,8 @@
     "type": "git",
     "url": "git+https://github.com/blueconic/node-oom-heapdump.git"
   },
-  "binary": {
-    "module_name": "node_oom_heapdump_native",
-    "module_path": "./build/Release",
-    "package_name": "{module_name}-v{version}-{node_abi}-{platform}-{arch}-{libc}.tar.gz",
-    "host": "https://github.com/blueconic/node-oom-heapdump/releases/download/{version}"
-  },
   "engines": {
-    "node": ">=10.0.0"
+    "node": ">=22.0.0"
   },
   "keywords": [
     "nodejs",
@@ -38,21 +33,25 @@
   },
   "homepage": "https://github.com/blueconic/node-oom-heapdump#readme",
   "devDependencies": {
-    "eslint-config-google": "^0.14.0"
+    "eslint-config-google": "^0.14.0",
+    "node-gyp": "^13.1.0",
+    "prebuildify": "^6.0.1"
   },
   "dependencies": {
-    "@mapbox/node-pre-gyp": "2.0.3",
-    "bindings": "^1.5.0",
     "chrome-remote-interface": "^0.34.0",
     "nan": "^2.30.0",
+    "node-gyp-build": "^4.8.4",
     "require-main-filename": "^2.0.0",
     "ws": "^8.23.1"
   },
   "overrides": {
-    "@mapbox/node-pre-gyp": {
-      "tar": "7.5.24"
-    },
     "brace-expansion": "5.1.2",
     "minimatch": "11.0.10"
-  }
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "binding.gyp",
+    "prebuilds"
+  ]
 }
