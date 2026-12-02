@@ -8,7 +8,8 @@ It can also create heapdumps and CPU profiles on request like 'v8-profiler', but
 Tested on Node.js 22.x, 24.x and 26.x.
 From 4.0.0, only maintained Node.js versions (22.x and upwards) are supported. Use version 3.9.2 for older Node.js versions (10.x to 20.x).
 
-Also comes with prebuilt binaries (hosted on Github releases), thanks to Stuart Miller (https://github.com/spmiller).
+Also comes with prebuilt binaries, thanks to Stuart Miller (https://github.com/spmiller).
+From 4.0.0, the prebuilt binaries are included in the npm package (found at runtime by [node-gyp-build](https://github.com/prebuild/node-gyp-build)) instead of being downloaded from Github releases during install, so installing needs no network access besides npm itself. They are provided for Windows (x64), macOS (arm64, x64) and Linux (x64 and arm64 with glibc, x64 with musl/Alpine) for Node.js 22.x, 24.x and 26.x. On other platforms the addon is compiled from source during install, which requires a C++ toolchain and Python.
 From 3.1.0, prebuilt binaries are only shipped for Node.js 16.x and upwards.
 From 3.2.3, prebuilt binaries are only shipped for Node.js 18.x and upwards.
 In 3.7.0, prebuilt binaries for node 24.x were added.

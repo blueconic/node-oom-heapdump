@@ -1,0 +1,82 @@
+# Reusable workflow: builds the prebuilt native binaries (with prebuildify) on every supported platform and
+# packs them, together with the sources, into the npm tarball (artifact "package").
+#
+# prebuildify builds one binary per Node.js ABI (22, 24 and 26) on each runner, so the Node.js version of the
+# runner does not matter. The binaries are shipped inside the npm package and found at runtime by node-gyp-build,
+# so nothing has to be downloaded when installing the package.
+
+name: Build prebuilds
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # ubuntu-latest is x64; ubuntu-24.04-arm provides the arm64 (glibc) build for Linux
+        # macos-latest is arm64; macos-15-intel provides the x64 build for Intel Macs
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest, macos-15-intel, windows-2022]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24.x
+      - name: Add msbuild to PATH
+        if: matrix.os == 'windows-2022'
+        uses: microsoft/setup-msbuild@v3
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+      - name: Build the prebuilds
+        run: npm run prebuild -- --tag-libc
+      - uses: actions/upload-artifact@v7
+        with:
+          name: prebuilds-${{ matrix.os }}
+          path: prebuilds/
+          if-no-files-found: error
+
+  build-alpine:
+    runs-on: ubuntu-latest
+    # musl, as used by Alpine, needs its own binaries
+    container: node:24-alpine3.22
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install build tools
+        run: apk add g++ make python3
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+      - name: Build the prebuilds
+        run: npm run prebuild -- --tag-libc
+      - uses: actions/upload-artifact@v7
+        with:
+          name: prebuilds-alpine
+          path: prebuilds/
+          if-no-files-found: error
+
+  package:
+    needs: [build, build-alpine]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24.x
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: prebuilds-*
+          merge-multiple: true
+          path: prebuilds
+      - name: List the prebuilds
+        run: find prebuilds -type f | sort
+      - name: Create the npm package
+        run: npm pack --pack-destination package
+      - uses: actions/upload-artifact@v7
+        with:
+          name: package
+          path: package/*.tgz
+          if-no-files-found: error
