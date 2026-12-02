@@ -1,4 +1,10 @@
-﻿13-11-2026 Leon Brouwers
+﻿02-12-2026 Paul Rütter
+
+- 3.9.2
+- Fix for https://github.com/advisories/GHSA-cf2h-pxjq-68xw (minimatch 11.0.10), GHSA-37g9-w4hg-h9qr (ws 8.23.1 / 7.5.14) and GHSA-ghv9-86vm-4v8m (cross-spawn 7.1.2) by updating dependencies; tar 7.5.24 (the remaining node-tar advisories are only fixed in tar 8, which requires Node >= 22)
+- Update nan to 2.30.0 and brace-expansion to 5.1.2
+
+13-11-2026 Leon Brouwers
 
 - 3.9.1
 - Add prebuilt native binaries for Linux arm64 (glibc) to the release workflow; Linux arm64 previously fell back to building from source
