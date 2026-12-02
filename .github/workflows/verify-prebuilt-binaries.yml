@@ -23,7 +23,7 @@ jobs:
       # report every platform, instead of cancelling the others when one fails
       fail-fast: false
       matrix:
-        node-version: [18.x, 20.x, 22.x, 24.x, 26.x]
+        node-version: [22.x, 24.x, 26.x]
         # ubuntu-latest is x64; ubuntu-24.04-arm provides the arm64 (glibc) build for Linux
         # macos-latest is arm64; macos-15-intel provides the x64 build for Intel Macs
         os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest, macos-15-intel, windows-2022]
@@ -48,7 +48,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node-version: [18, 20, 22, 24]
+        node-version: [22, 24]
         alpine-version: ['3.20']
         include:
           # node:26 images are not published for alpine3.20
