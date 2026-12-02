@@ -74,7 +74,7 @@ jobs:
       - name: List the prebuilds
         run: find prebuilds -type f | sort
       - name: Create the npm package
-        run: npm pack --pack-destination package
+        run: mkdir -p package && npm pack --pack-destination package
       - uses: actions/upload-artifact@v7
         with:
           name: package
