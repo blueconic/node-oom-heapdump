@@ -34,7 +34,7 @@
   "homepage": "https://github.com/blueconic/node-oom-heapdump#readme",
   "devDependencies": {
     "eslint-config-google": "^0.14.0",
-    "node-gyp": "^13.1.0",
+    "node-gyp": "^13.2.0",
     "prebuildify": "^6.0.1"
   },
   "dependencies": {
