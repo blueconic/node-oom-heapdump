@@ -63,3 +63,5 @@ typings/
 
 *.heapsnapshot
 *.cpuprofile
+# Prebuilt binaries created by prebuildify
+prebuilds/
